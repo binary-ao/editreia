@@ -1,0 +1,10 @@
+# Protecção para quando a pasta da aplicação fica dentro do document root (ex.: XAMPP, alojamento partilhado).
+# Só a pasta public/ pode ser servida; tudo o resto (.env, storage, vendor, código) é negado.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L,R=302]
+    RewriteRule ^(?!public(/|$)) - [F,L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
