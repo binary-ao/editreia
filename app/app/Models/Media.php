@@ -33,6 +33,7 @@ class Media extends Model
         'projectos' => 'Projectos',
         'servicos' => 'Serviços',
         'galeria' => 'Galeria',
+        'noticias' => 'Notícias',
         'logotipos' => 'Logótipos',
         'institucional' => 'Institucional',
     ];
@@ -50,6 +51,7 @@ class Media extends Model
         'organizations' => ['logo_id'],
         'pages' => ['image_id', 'og_image_id'],
         'content_blocks' => ['media_id'],
+        'news_posts' => ['cover_id', 'og_image_id'],
     ];
 
     public function uploader(): BelongsTo

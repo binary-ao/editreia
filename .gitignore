@@ -3,3 +3,6 @@
 /02_IDENTIDADE/
 /03_DOCUMENTOS/
 /_template_extraido/
+
+# Arquivos locais (podem conter .env)
+*.zip

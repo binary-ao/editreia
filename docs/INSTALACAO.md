@@ -47,7 +47,11 @@ php artisan serve
 - Website: http://127.0.0.1:8000
 - CMS: http://127.0.0.1:8000/admin
 
-Com o Apache do XAMPP, o site também funciona em `http://localhost/editreia/app/public/` (o ficheiro `app/.htaccess` impede o acesso directo a tudo o que não seja `public/`).
+Com o Apache e o MySQL do XAMPP iniciados, o site abre directamente em **http://localhost/editreia/** e o CMS em **http://localhost/editreia/admin**. Para isso servem dois ficheiros na raiz do projecto, usados só em desenvolvimento:
+- `index.php`: encaminha os pedidos para `app/public/index.php`;
+- `.htaccess`: serve os ficheiros estáticos de `app/public` e bloqueia `01_…`, `02_…`, `03_DOCUMENTOS`, `_template_extraido`, `docs` e `.git`.
+
+`app/.htaccess` impede ainda o acesso directo a tudo o que não seja `app/public/` (`.env`, `vendor`, `storage`…).
 
 ## Testes
 

@@ -39,6 +39,17 @@ Campos importantes:
 ## Serviços
 *Conteúdos → Serviços* — título, descrição curta (cartões), descrição detalhada, «O que inclui» (um item por linha), imagem, ícone (classe Font Awesome, ex.: `fas fa-tools`), categoria, estado e SEO. Arraste as linhas da lista para definir a ordem no site.
 
+## Notícias
+*Conteúdos → Notícias*
+1. **Nova notícia** → título, resumo, texto (editor com títulos, listas e ligações) e imagem de capa.
+2. **Guardar rascunho** (não aparece no site) ou **Publicar**. A «Data da notícia» é a data mostrada; uma data futura **agenda** a publicação.
+3. ★ **Destacar na homepage**: as notícias destacadas aparecem na secção «Últimas notícias» da homepage. Sem destaques, aparecem as 3 mais recentes. A secção pode ser desligada em *Homepage → Secções visíveis*.
+4. O caixote envia para o **Lixo**, de onde pode **Restaurar**.
+
+No site, as notícias estão em **Comunicação → Notícias** (`/noticias`), mais recentes primeiro, com página própria, partilha (Facebook, LinkedIn, WhatsApp) e dados estruturados para o Google. O cabeçalho e o SEO da página de listagem editam-se em *Páginas → Notícias*.
+
+**Notícias de exemplo:** `php artisan db:seed --class=DemoNewsSeeder` cria 4 notícias de demonstração (novo website, alvarás IRCOP, obra de Cacuaco, projecto da Escola N.º 8021 Palanca), escritas só com factos confirmados nos documentos da empresa. Não são criadas pelo seeder principal. Reveja-as antes de entrar em produção: edite, despublique ou envie-as para o Lixo no CMS.
+
 ## Clientes e Parceiros
 Nome, localidade, descrição, website, logótipo, publicado, mostrar na homepage. Sem logótipo, o site mostra as iniciais. Publique apenas relações confirmadas e logótipos autorizados. Arraste para ordenar.
 

@@ -30,6 +30,7 @@
             <a href="{{ route('admin.homepage.edit') }}" class="{{ $is('admin.homepage.*') }}"><i class="fas fa-home"></i>Homepage</a>
             <a href="{{ route('admin.projects.index') }}" class="{{ $is('admin.projects.*') }}"><i class="fas fa-building"></i>Projectos</a>
             <a href="{{ route('admin.services.index') }}" class="{{ $is('admin.services.*') }}"><i class="fas fa-hard-hat"></i>Serviços</a>
+            <a href="{{ route('admin.news.index') }}" class="{{ $is('admin.news.*') }}"><i class="far fa-newspaper"></i>Notícias</a>
             <a href="{{ route('admin.organizations.index', 'clientes') }}" class="{{ request()->is('admin/organizacoes/clientes*') || (request()->routeIs('admin.organizations.edit') && request()->route('organization')?->type?->value === 'client') ? 'active' : '' }}"><i class="fas fa-landmark"></i>Clientes</a>
             <a href="{{ route('admin.organizations.index', 'parceiros') }}" class="{{ request()->is('admin/organizacoes/parceiros*') || (request()->routeIs('admin.organizations.edit') && request()->route('organization')?->type?->value === 'partner') ? 'active' : '' }}"><i class="fas fa-handshake"></i>Parceiros</a>
             <a href="{{ route('admin.gallery.index') }}" class="{{ $is('admin.gallery.*') }}"><i class="far fa-images"></i>Galeria</a>

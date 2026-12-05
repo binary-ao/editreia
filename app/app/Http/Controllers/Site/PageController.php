@@ -51,7 +51,7 @@ class PageController extends Controller
     public function show(string $slug): View
     {
         // Páginas usadas como secções de outras páginas não têm URL próprio.
-        abort_if(in_array($slug, ['empresa', 'historia', 'missao', 'visao', 'capacidade-tecnica', 'clientes-e-parceiros'], true), 404);
+        abort_if(in_array($slug, ['empresa', 'historia', 'missao', 'visao', 'capacidade-tecnica', 'clientes-e-parceiros', 'noticias'], true), 404);
 
         $page = Page::findPublished($slug);
         abort_if(! $page, 404);

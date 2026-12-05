@@ -3,14 +3,21 @@
     $phone = setting('contact.phone');
     $email = setting('contact.email');
     $social = app(\App\Support\Settings::class)->socialLinks();
+    $serviceChildren = collect([['label' => 'Todos os serviços', 'url' => route('services.index'), 'active' => request()->routeIs('services.index')]])
+        ->merge(($navServices ?? collect())->map(fn ($s) => [
+            'label' => $s->title, 'url' => route('services.show', $s->slug), 'active' => request()->is('servicos/'.$s->slug),
+        ]))->all();
     $nav = [
-        ['label' => 'Início', 'route' => 'home', 'active' => request()->routeIs('home')],
-        ['label' => 'Empresa', 'route' => 'company', 'active' => request()->routeIs('company')],
-        ['label' => 'Serviços', 'route' => 'services.index', 'active' => request()->routeIs('services.*'), 'children' => $navServices ?? collect()],
-        ['label' => 'Projectos', 'route' => 'projects.index', 'active' => request()->routeIs('projects.*')],
-        ['label' => 'Clientes e Parceiros', 'route' => 'clients', 'active' => request()->routeIs('clients')],
-        ['label' => 'Galeria', 'route' => 'gallery', 'active' => request()->routeIs('gallery')],
-        ['label' => 'Contactos', 'route' => 'contact', 'active' => request()->routeIs('contact')],
+        ['label' => 'Início', 'url' => route('home'), 'active' => request()->routeIs('home')],
+        ['label' => 'Empresa', 'url' => route('company'), 'active' => request()->routeIs('company')],
+        ['label' => 'Serviços', 'url' => route('services.index'), 'active' => request()->routeIs('services.*'), 'children' => $serviceChildren],
+        ['label' => 'Projectos', 'url' => route('projects.index'), 'active' => request()->routeIs('projects.*')],
+        ['label' => 'Clientes e Parceiros', 'url' => route('clients'), 'active' => request()->routeIs('clients')],
+        ['label' => 'Comunicação', 'url' => route('news.index'), 'active' => request()->routeIs('news.*', 'gallery', 'contact'), 'children' => [
+            ['label' => 'Notícias', 'url' => route('news.index'), 'active' => request()->routeIs('news.*')],
+            ['label' => 'Galeria', 'url' => route('gallery'), 'active' => request()->routeIs('gallery')],
+            ['label' => 'Contactos', 'url' => route('contact'), 'active' => request()->routeIs('contact')],
+        ]],
     ];
 @endphp
 <header>
@@ -58,14 +65,13 @@
                     <div class="tgmenu__navbar-wrap tgmenu__main-menu d-none d-xl-flex">
                         <ul class="navigation">
                             @foreach ($nav as $item)
-                                @php $hasChildren = ! empty($item['children']) && count($item['children']) > 0; @endphp
+                                @php $hasChildren = ! empty($item['children']); @endphp
                                 <li class="{{ $item['active'] ? 'active' : '' }} {{ $hasChildren ? 'menu-item-has-children' : '' }}">
-                                    <a href="{{ route($item['route']) }}" @if ($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a>
+                                    <a href="{{ $item['url'] }}" @if ($item['active'] && ! $hasChildren) aria-current="page" @endif>{{ $item['label'] }}</a>
                                     @if ($hasChildren)
                                         <ul class="sub-menu">
-                                            <li><a href="{{ route('services.index') }}">Todos os serviços</a></li>
                                             @foreach ($item['children'] as $child)
-                                                <li><a href="{{ route('services.show', $child->slug) }}">{{ $child->title }}</a></li>
+                                                <li class="{{ $child['active'] ? 'active' : '' }}"><a href="{{ $child['url'] }}" @if ($child['active']) aria-current="page" @endif>{{ $child['label'] }}</a></li>
                                             @endforeach
                                         </ul>
                                     @endif

@@ -31,6 +31,7 @@
                         <li><a href="{{ route('company') }}">Quem somos</a></li>
                         <li><a href="{{ route('projects.index') }}">Projectos</a></li>
                         <li><a href="{{ route('clients') }}">Clientes e parceiros</a></li>
+                        <li><a href="{{ route('news.index') }}">Notícias</a></li>
                         <li><a href="{{ route('gallery') }}">Galeria</a></li>
                         <li><a href="{{ route('contact') }}">Contactos</a></li>
                     </ul>

@@ -261,6 +261,26 @@
     </section>
 @endif
 
+{{-- Últimas notícias (só com notícias publicadas) --}}
+@if ($news->isNotEmpty())
+    <section class="section-y" aria-labelledby="news-title">
+        <div class="container">
+            <div class="ed-head-row">
+                <div>
+                    <span class="ed-eyebrow">Comunicação</span>
+                    <h2 id="news-title" class="ed-section-title">{{ setting('home.news_title', 'Últimas notícias') }}</h2>
+                </div>
+                <a href="{{ route('news.index') }}" class="link-arrow">Todas as notícias <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="row g-4">
+                @foreach ($news as $post)
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}"><x-news-card :post="$post" /></div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+@endif
+
 {{-- 10. Chamada à acção ----------------------------------------------- --}}
 <section class="ed-cta" aria-labelledby="cta-title">
     @if ($ctaImage)

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\NewsPost;
 use App\Models\Page;
 use App\Models\Project;
 use App\Models\Service;
@@ -18,6 +19,7 @@ class SeoController extends Controller
             ['loc' => route('services.index'), 'priority' => '0.9'],
             ['loc' => route('projects.index'), 'priority' => '0.9'],
             ['loc' => route('clients'), 'priority' => '0.6'],
+            ['loc' => route('news.index'), 'priority' => '0.7'],
             ['loc' => route('gallery'), 'priority' => '0.6'],
             ['loc' => route('contact'), 'priority' => '0.7'],
         ]);
@@ -27,6 +29,9 @@ class SeoController extends Controller
 
         Project::published()->where('robots_index', true)->ordered()->get(['slug', 'updated_at'])
             ->each(fn ($p) => $urls->push(['loc' => route('projects.show', $p->slug), 'lastmod' => $p->updated_at, 'priority' => '0.8']));
+
+        NewsPost::published()->where('robots_index', true)->latestFirst()->get(['slug', 'updated_at'])
+            ->each(fn ($n) => $urls->push(['loc' => route('news.show', $n->slug), 'lastmod' => $n->updated_at, 'priority' => '0.6']));
 
         Page::published()->where('robots_index', true)->where('is_system', false)->get(['slug', 'updated_at'])
             ->each(fn ($p) => $urls->push(['loc' => route('pages.show', $p->slug), 'lastmod' => $p->updated_at, 'priority' => '0.3']));

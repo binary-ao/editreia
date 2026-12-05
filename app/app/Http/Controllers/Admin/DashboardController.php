@@ -8,6 +8,7 @@ use App\Models\ActivityLog;
 use App\Models\ContactMessage;
 use App\Models\GalleryImage;
 use App\Models\Media;
+use App\Models\NewsPost;
 use App\Models\Organization;
 use App\Models\Page;
 use App\Models\Project;
@@ -49,6 +50,8 @@ class DashboardController extends Controller
                 'messages' => ContactMessage::count(),
                 'messages_unread' => ContactMessage::unread()->count(),
                 'gallery' => GalleryImage::count(),
+                'news' => NewsPost::count(),
+                'news_published' => NewsPost::published()->count(),
                 'organizations' => Organization::count(),
                 'placeholders' => Media::where('is_placeholder', true)->count(),
             ],

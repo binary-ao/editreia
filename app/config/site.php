@@ -94,6 +94,7 @@ return [
                 'home.services_title' => ['label' => 'Título da secção de serviços', 'type' => 'text', 'section' => 'Títulos das secções'],
                 'home.projects_title' => ['label' => 'Título da secção de projectos', 'type' => 'text'],
                 'home.clients_title' => ['label' => 'Título da secção de clientes e parceiros', 'type' => 'text'],
+                'home.news_title' => ['label' => 'Título da secção de notícias', 'type' => 'text'],
                 'home.quote' => ['label' => 'Frase de destaque (secção de diferenciais)', 'type' => 'text', 'max' => 200],
 
                 'home.cta_title' => ['label' => 'Chamada final — título', 'type' => 'text', 'section' => 'Chamada à acção'],
@@ -107,6 +108,7 @@ return [
                 'home.show_differentials' => ['label' => 'Mostrar diferenciais', 'type' => 'boolean', 'default' => '1'],
                 'home.show_process' => ['label' => 'Mostrar "Como trabalhamos"', 'type' => 'boolean', 'default' => '1'],
                 'home.show_clients' => ['label' => 'Mostrar clientes e parceiros', 'type' => 'boolean', 'default' => '1'],
+                'home.show_news' => ['label' => 'Mostrar últimas notícias', 'type' => 'boolean', 'default' => '1', 'help' => 'Mostra as notícias destacadas (ou as 3 mais recentes). Só aparece quando existirem notícias publicadas.'],
                 'home.show_contact' => ['label' => 'Mostrar contactos resumidos', 'type' => 'boolean', 'default' => '1'],
             ],
         ],

@@ -221,6 +221,13 @@ class InitialContentSeeder extends Seeder
                 'image_id' => $this->m('projecto-cacuaco-edificio.jpg'),
                 'meta_description' => 'Portfólio de projectos da EDITREIA: reabilitação de edifícios públicos, projectos de arquitectura escolar e construção residencial.',
             ],
+            'noticias' => [
+                'title' => 'Notícias',
+                'subtitle' => 'Novidades, obras e actividade da EDITREIA.',
+                'is_system' => true,
+                'image_id' => $this->m('equipa-editreia-estaleiro.jpg'),
+                'meta_description' => 'Notícias e novidades da EDITREIA: obras, projectos e actividade da empresa em Angola.',
+            ],
             'galeria' => [
                 'title' => 'Galeria',
                 'subtitle' => 'Imagens das nossas obras, projectos e equipa.',

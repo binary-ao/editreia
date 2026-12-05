@@ -131,6 +131,7 @@
             <div class="a-card__head"><h2>Resumo do website</h2></div>
             <div class="a-card__body">
                 <dl class="row mb-0 a-dl">
+                    <dt class="col-7">Notícias publicadas</dt><dd class="col-5 text-end">{{ $stats['news_published'] }} / {{ $stats['news'] }}</dd>
                     <dt class="col-7">Imagens na galeria</dt><dd class="col-5 text-end">{{ $stats['gallery'] }}</dd>
                     <dt class="col-7">Clientes e parceiros</dt><dd class="col-5 text-end">{{ $stats['organizations'] }}</dd>
                     <dt class="col-7">Envio de e-mail</dt>

@@ -6,6 +6,7 @@ use App\Enums\BlockGroup;
 use App\Enums\OrganizationType;
 use App\Http\Controllers\Controller;
 use App\Models\ContentBlock;
+use App\Models\NewsPost;
 use App\Models\Organization;
 use App\Models\Page;
 use App\Models\Project;
@@ -43,7 +44,16 @@ class HomeController extends Controller
                 ? Organization::published()->where('is_featured', true)->ordered()->with('logo')->get()
                     ->sortBy(fn ($o) => $o->type === OrganizationType::Client ? 0 : 1)->values()
                 : collect(),
+            'news' => $show('news') ? $this->homeNews() : collect(),
             'showContact' => $show('contact'),
         ]);
+    }
+
+    /** Notícias destacadas; sem destaques, as 3 mais recentes. */
+    private function homeNews()
+    {
+        $featured = NewsPost::published()->where('is_featured', true)->with('cover')->latestFirst()->take(3)->get();
+
+        return $featured->isNotEmpty() ? $featured : NewsPost::published()->with('cover')->latestFirst()->take(3)->get();
     }
 }

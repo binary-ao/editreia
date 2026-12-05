@@ -23,6 +23,7 @@ erDiagram
     media ||--o{ pages : "image_id, og_image_id"
     media ||--o{ content_blocks : "media_id"
 
+    media ||--o{ news_posts : "cover_id, og_image_id"
     projects ||--o{ gallery_images : "project_id (CASCADE)"
     projects }o--o{ services : "project_service"
     services ||--o{ contact_messages : "service_id"
@@ -42,6 +43,7 @@ erDiagram
 | `services` | Serviços | `status` (`draft`/`published`), `published_at`, `is_featured` (homepage), `sort_order`, campos SEO, *soft delete* |
 | `projects` | Portfólio | Ficha (cliente + `show_client`, localização, ano/período, `project_status`), textos (descrição, desafio, solução, trabalhos, info técnica), `cover_id`, `is_featured`, **`is_illustrative`**, SEO, *soft delete* |
 | `project_service` | Serviços envolvidos em cada projecto | Chave primária composta, CASCADE |
+| `news_posts` | Notícias (secção Comunicação) | `status`, `published_at` (data mostrada e agendamento), `is_featured` (homepage), `cover_id`, SEO, *soft delete* |
 | `gallery_images` | Imagens da galeria e das galerias de projecto | `project_id` opcional, `category_id`, `sort_order`, `is_published`, `show_in_gallery` |
 | `organizations` | Clientes **e** parceiros | `type` (`client`/`partner`) — mesma estrutura, uma só tabela |
 | `pages` | Páginas institucionais | `slug` único, `is_system` (usadas pelo site, não elimináveis), SEO |

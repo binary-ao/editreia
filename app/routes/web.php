@@ -3,6 +3,7 @@
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\GalleryController;
 use App\Http\Controllers\Site\HomeController;
+use App\Http\Controllers\Site\NewsController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\ProjectController;
 use App\Http\Controllers\Site\SeoController;
@@ -25,6 +26,9 @@ Route::get('/servicos/{slug}', [ServiceController::class, 'show'])->name('servic
 
 Route::get('/projectos', [ProjectController::class, 'index'])->name('projects.index');
 Route::get('/projectos/{slug}', [ProjectController::class, 'show'])->name('projects.show');
+
+Route::get('/noticias', [NewsController::class, 'index'])->name('news.index');
+Route::get('/noticias/{slug}', [NewsController::class, 'show'])->name('news.show');
 
 Route::get('/galeria', GalleryController::class)->name('gallery');
 

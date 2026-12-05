@@ -344,10 +344,31 @@ img { max-width: 100%; height: auto; }
 .ed-demo-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--ed-secondary); background: rgba(255, 255, 255, .92); border-radius: 3px; padding: 4px 9px; }
 .ed-project-card .ed-demo-badge { position: absolute; top: 18px; right: 18px; }
 .ed-empty { text-align: center; padding: 70px 20px; border: 1px dashed var(--ed-border); border-radius: var(--ed-radius-lg); background: var(--ed-surface); }
-.ed-empty i { font-size: 34px; color: var(--ed-primary); margin-bottom: 14px; }
+.ed-empty > i { font-size: 34px; color: var(--ed-primary); margin-bottom: 14px; }
 .pagination { gap: 6px; justify-content: center; margin-top: 40px; }
 .pagination .page-link { border-radius: var(--ed-radius) !important; color: var(--ed-primary); border-color: var(--ed-border); min-width: 42px; text-align: center; }
 .pagination .page-item.active .page-link { background: var(--ed-primary); border-color: var(--ed-primary); color: #fff; }
+
+/* Notícias */
+.ed-news-card { position: relative; background: #fff; border: 1px solid var(--ed-border); border-radius: var(--ed-radius-lg); overflow: hidden; height: 100%; display: flex; flex-direction: column; transition: box-shadow .3s ease, transform .3s ease; }
+.ed-news-card:hover { box-shadow: var(--ed-shadow-lg); transform: translateY(-4px); }
+.ed-news-card__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--ed-surface-2); }
+.ed-news-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.ed-news-card:hover .ed-news-card__media img { transform: scale(1.05); }
+.ed-news-card__placeholder { display: grid; place-items: center; width: 100%; height: 100%; background: var(--ed-secondary); }
+.ed-news-card__placeholder img { width: 72px !important; height: 72px !important; object-fit: contain; opacity: .9; }
+.ed-news-card__body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+.ed-news-card__date { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ed-primary); font-weight: 600; margin-bottom: 10px; }
+.ed-news-card__body :is(h2, h3) { font-size: 21px; line-height: 1.25; margin-bottom: 10px; text-transform: none; }
+.ed-news-card__body :is(h2, h3) a { color: var(--ed-text); }
+.ed-news-card__body :is(h2, h3) a:hover { color: var(--ed-primary); }
+.ed-news-card__body p { font-size: 15px; margin-bottom: 18px; }
+.ed-news-card__body .link-arrow { margin-top: auto; }
+.ed-news-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--ed-muted); font-size: 14.5px; margin-bottom: 24px; }
+.ed-news-meta i { color: var(--ed-primary); margin-right: 8px; }
+.ed-share { display: flex; align-items: center; gap: 10px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--ed-border); font-weight: 600; color: var(--ed-text); }
+.ed-share a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ed-border); display: grid; place-items: center; color: var(--ed-primary); }
+.ed-share a:hover { background: var(--ed-primary); border-color: var(--ed-primary); color: #fff; }
 
 /* 11. Detalhe de projecto / serviço --------------------------------------- */
 .ed-detail-cover { border-radius: var(--ed-radius-lg); overflow: hidden; margin-bottom: 40px; }

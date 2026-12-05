@@ -21,6 +21,7 @@ class PageController extends Controller
         'capacidade-tecnica' => 'Secção "Capacidade técnica" da página "A Empresa"',
         'servicos' => 'Cabeçalho e SEO da página "Serviços"',
         'projectos' => 'Cabeçalho e SEO da página "Projectos"',
+        'noticias' => 'Cabeçalho e SEO da página "Notícias"',
         'galeria' => 'Cabeçalho e SEO da página "Galeria"',
         'clientes-e-parceiros' => 'Cabeçalho e introdução da página "Clientes e Parceiros"',
         'contactos' => 'Cabeçalho e introdução da página "Contactos"',

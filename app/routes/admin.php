@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ProfileController;
@@ -55,6 +56,11 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::put('projectos/{project}/imagens/{image}', [ProjectImageController::class, 'update'])->name('projects.images.update');
         Route::delete('projectos/{project}/imagens/{image}', [ProjectImageController::class, 'destroy'])->name('projects.images.destroy');
         Route::post('projectos/{project}/imagens/{image}/capa', [ProjectImageController::class, 'cover'])->name('projects.images.cover');
+
+        Route::resource('noticias', NewsController::class)->except('show')
+            ->parameters(['noticias' => 'news'])->names('news');
+        Route::patch('noticias/{news}/estado', [NewsController::class, 'toggle'])->name('news.toggle');
+        Route::post('noticias/{id}/restaurar', [NewsController::class, 'restore'])->name('news.restore');
 
         Route::resource('servicos', ServiceController::class)->except('show')
             ->parameters(['servicos' => 'service'])->names('services');

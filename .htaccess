@@ -1,0 +1,21 @@
+# Desenvolvimento local (XAMPP): http://localhost/editreia/ serve a aplicação Laravel.
+# Em produção o domínio deve apontar directamente para app/public (ver docs/DEPLOY.md).
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /editreia/
+
+    # Materiais originais, documentação e repositório: nunca servidos pelo browser
+    RewriteRule ^(01_TEMPLATE_RENOVA|02_IDENTIDADE|03_DOCUMENTOS|_template_extraido|docs|\.git)(/|$) - [F,L]
+    RewriteRule ^(README\.md|\.gitignore|\.htaccess)$ - [F,L]
+
+    # Ficheiros estáticos existentes em app/public (CSS, JS, imagens, uploads)
+    RewriteCond %{REQUEST_URI} !^/editreia/app/
+    RewriteCond %{DOCUMENT_ROOT}/editreia/app/public/$1 -f
+    RewriteRule ^(?!index\.php$)(.+)$ app/public/$1 [L]
+
+    # Restantes pedidos: front controller do Laravel
+    RewriteCond %{REQUEST_URI} !^/editreia/app/public/
+    RewriteRule ^ index.php [END]
+</IfModule>
